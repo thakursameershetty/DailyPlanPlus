@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyPlan+</title>
+    <!-- Use Tailwind CSS for easy and responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Product Sans';
+            background-color: #1a202c; /* A dark gray background */
+        }
+        /* Custom styles for the login form card */
+        .login-card {
+            background-color: #2d3748; /* A slightly lighter gray for the card */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        /* Style the input fields */
+        .login-input {
+            background-color: #4a5568;
+            border: 1px solid #718096;
+            color: white;
+        }
+        .login-input::placeholder {
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Login Container - centered on the page -->
+    <div id="loginContainer" class="login-card w-full max-w-sm p-8 rounded-lg space-y-6 transform transition-transform duration-500 ease-in-out">
+        <h1 class="text-3xl font-bold text-center text-white">DailyPlan+</h1>
+        <p class="text-center text-gray-400">Log in to view your plans.</p>
+
+        <!-- Error Message Box (initially hidden) -->
+        <div id="errorMessage" class="hidden text-center text-sm font-medium text-red-400"></div>
+
+        <!-- The Login Form -->
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                <input type="text" id="username" class="login-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="username">
+            </div>
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input type="password" id="password" class="login-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="12three">
+            </div>
+            <button type="submit" id="loginButton" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Log In
+            </button>
+        </form>
+    </div>
+
+    <!-- Prank Image Container (initially hidden) -->
+    <div id="prankContent" class="hidden w-full max-w-lg p-4">
+        <h2 class="text-3xl font-bold text-center text-white mb-6">Welcome Shit!</h2>
+        <!--
+            IMPORTANT: Replace the 'src' attribute below with the URL of your funny image.
+            I've used a placeholder image for now.
+        -->
+    <img id="prankImage" class="w-full h-auto rounded-lg shadow-xl" src="app.jpg" alt="Prank Image">
+        <p class="text-center text-gray-400 mt-4">A chimpanzee showing the middle finger</p>
+    </div>
+
+    <script>
+        // Get references to all the important DOM elements
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('errorMessage');
+        const loginContainer = document.getElementById('loginContainer');
+        const prankContent = document.getElementById('prankContent');
+
+        // Set the correct dummy credentials
+        const correctUsername = "username";
+        const correctPassword = "12three";
+
+        // Add an event listener for the form submission
+        loginForm.addEventListener('submit', function(event) {
+            // Prevent the form from refreshing the page
+            event.preventDefault();
+
+            // Clear any previous error messages
+            errorMessage.textContent = '';
+            errorMessage.classList.add('hidden');
+
+            // Get the values from the input fields
+            const enteredUsername = usernameInput.value.trim();
+            const enteredPassword = passwordInput.value.trim();
+
+            // Check if the credentials are correct
+            if (enteredUsername === correctUsername && enteredPassword === correctPassword) {
+                // If credentials are correct, simulate a brief loading time
+                // This makes the transition feel more realistic
+                loginContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center p-8">
+                        <svg class="animate-spin h-8 w-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <p class="mt-4 text-white">Logging in...</p>
+                    </div>
+                `;
+
+                // Use a short delay before showing the prank content
+                setTimeout(() => {
+                    loginContainer.classList.add('hidden');
+                    prankContent.classList.remove('hidden');
+                }, 1000); // 1-second delay
+            } else {
+                // If credentials are incorrect, display an error message
+                errorMessage.textContent = "Incorrect username or password. Try again!";
+                errorMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
